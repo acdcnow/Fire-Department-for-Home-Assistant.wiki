@@ -245,28 +245,28 @@ coordinator (Home Assistant start) seeds the cache without firing anything.
 
 ```mermaid
 flowchart LR
-    subgraph NÖ["NÖ - WASTL tables"]
-        N1[TableParser rows] --> N2[find timestamp cell index >= 3]
-        N2 --> N3[station | municipality | type read left of it]
+    subgraph group_noe["N\u00d6 - WASTL tables"]
+        N1[TableParser rows] --> N2[find timestamp cell with index at least 3]
+        N2 --> N3[station, municipality and type read left of it]
         N3 --> N4[absolute time or relative age]
     end
-    subgraph ÖO["ÖO - mission list"]
-        O1[chip td style -> source_color] --> O2[b tag -> municipality]
-        O2 --> O3[a tag -> district code + title -> district]
-        O3 --> O4[li entries -> per-brigade times]
-        O4 --> O5[short end time HH:MM -> day from start]
+    subgraph group_ooe["\u00d6\u00d6 - mission list"]
+        O1[chip td style gives source_color] --> O2[b tag gives municipality]
+        O2 --> O3[a tag gives district code and title gives district]
+        O3 --> O4[li entries give per brigade times]
+        O4 --> O5[short end time HH MM gets the day from the start]
     end
-    subgraph ST["ST - CSV"]
-        S1[DictReader delimiter ';'] --> S2[assigned_units -> running]
-        S2 --> S3[sub_tycod -> keyword, dgroup -> district code]
-        S3 --> S4[date only -> started at 00:00, date_only]
+    subgraph group_st["ST - CSV"]
+        S1[DictReader delimiter semicolon] --> S2[assigned_units gives running]
+        S2 --> S3[sub_tycod gives keyword, dgroup gives district code]
+        S3 --> S4[date only, started at 00 00, date_only]
     end
     N4 --> C[normalise: keyword, level, category, severity, colour, duration, id]
     O5 --> C
     S4 --> C
     C --> F{category filter active?}
     F -->|row not wanted| X[drop row]
-    F -->|ok| G{source filter ongoing / closed?}
+    F -->|ok| G{source filter ongoing or closed?}
     G --> H{expand units?}
     H -->|yes| I[one row per brigade]
     H -->|no| J[mission rows]
