@@ -245,12 +245,12 @@ coordinator (Home Assistant start) seeds the cache without firing anything.
 
 ```mermaid
 flowchart LR
-    subgraph group_noe["N\u00d6 - WASTL tables"]
+    subgraph group_noe["NÖ - WASTL tables"]
         N1[TableParser rows] --> N2[find timestamp cell with index at least 3]
         N2 --> N3[station, municipality and type read left of it]
         N3 --> N4[absolute time or relative age]
     end
-    subgraph group_ooe["\u00d6\u00d6 - mission list"]
+    subgraph group_ooe["ÖÖ - mission list"]
         O1[chip td style gives source_color] --> O2[b tag gives municipality]
         O2 --> O3[a tag gives district code and title gives district]
         O3 --> O4[li entries give per brigade times]
